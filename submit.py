@@ -1,151 +1,32 @@
+"""Export synthetic local matches for a supplied job description."""
 import argparse
-import time
-import pandas as pd
+import csv
+from pathlib import Path
 from docx import Document
-
 from src.final_ranker import rank_candidates
-from src.explainer import generate_reason
-
-
-def read_docx(path):
-    """Read Job Description from DOCX."""
-    doc = Document(path)
-    text = "\n".join([para.text for para in doc.paragraphs])
-    return text
-
-
-def validate_submission(df):
-    """Validate submission according to Redrob specification."""
-
-    required_columns = [
-        "candidate_id",
-        "rank",
-        "score",
-        "reasoning"
-    ]
-
-    # Correct columns
-    assert list(df.columns) == required_columns, \
-        "Invalid column order."
-
-    # Exactly 100 rows
-    assert len(df) == 100, \
-        f"Submission has {len(df)} rows. Expected 100."
-
-    # Unique candidate ids
-    assert df["candidate_id"].is_unique, \
-        "Duplicate candidate IDs found."
-
-    # Rank 1-100
-    assert list(df["rank"]) == list(range(1, 101)), \
-        "Ranks must be exactly 1-100."
-
-    # Scores must decrease
-    scores = df["score"].tolist()
-
-    for i in range(len(scores) - 1):
-        assert scores[i] >= scores[i + 1], \
-            "Scores are not monotonically decreasing."
-
-    print("Submission validation passed.")
 
 
 def main():
-
-    parser = argparse.ArgumentParser(
-        description="Generate Redrob Submission CSV"
-    )
-
-    parser.add_argument(
-        "--jd",
-        required=True,
-        help="Path to Job Description (.docx)"
-    )
-
-    parser.add_argument(
-        "--out",
-        default="submission.csv",
-        help="Output CSV"
-    )
-
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--jd", required=True, help="Path to a TXT or DOCX job description")
+    parser.add_argument("--out", default="candidate_matches.csv")
+    parser.add_argument("--limit", type=int, default=100)
     args = parser.parse_args()
-
-    start = time.time()
-
-    print("=" * 60)
-    print("Recruiter AI Submission Generator")
-    print("=" * 60)
-
-    print("\nReading Job Description...")
-    jd = read_docx(args.jd)
-
-    print("Ranking Candidates...")
-
-    # IMPORTANT:
-    # rank_candidates should return the Top-100 candidates.
-    results = rank_candidates(
-        jd_text=jd,
-        top_k=100
-    )
-
-    print(f"Top {len(results)} candidates selected.")
-
-    rows = []
-
-    for candidate in results:
-
-        reason = generate_reason(candidate)
-
-        rows.append({
-
-            "candidate_id": candidate["candidate_id"],
-
-            "score": float(candidate["final"]),
-
-            "reasoning": reason
-
-        })
-
-    submission = pd.DataFrame(rows)
-
-    # Sort deterministically
-    submission = submission.sort_values(
-        by=["score", "candidate_id"],
-        ascending=[False, True]
-    ).reset_index(drop=True)
-
-    # Assign ranks
-    submission["rank"] = submission.index + 1
-
-    # Correct column order
-    submission = submission[
-        [
-            "candidate_id",
-            "rank",
-            "score",
-            "reasoning"
-        ]
-    ]
-
-    # Round scores AFTER sorting
-    submission["score"] = submission["score"].round(6)
-
-    # Validate
-    validate_submission(submission)
-
-    # Save
-    submission.to_csv(
-        args.out,
-        index=False,
-        encoding="utf-8"
-    )
-
-    elapsed = time.time() - start
-
-    print("\nSubmission saved successfully!")
-    print(f"Output File : {args.out}")
-    print(f"Candidates  : {len(submission)}")
-    print(f"Time Taken  : {elapsed:.2f} seconds")
+    path = Path(args.jd)
+    if path.suffix.lower() == ".docx":
+        doc = Document(path)
+        query = "\n".join(p.text for p in doc.paragraphs)
+    elif path.suffix.lower() == ".txt":
+        query = path.read_text(encoding="utf-8")
+    else:
+        parser.error("Use a TXT or DOCX file")
+    results = rank_candidates(query, args.limit)
+    with open(args.out, "w", encoding="utf-8", newline="") as output:
+        writer = csv.writer(output)
+        writer.writerow(["candidate_id", "rank", "score", "reasoning"])
+        for i, row in enumerate(results, 1):
+            writer.writerow([row["candidate_id"], i, row["final"], row["reason"]])
+    print(f"Exported {len(results)} synthetic profiles to {args.out}")
 
 
 if __name__ == "__main__":

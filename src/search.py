@@ -1,39 +1,7 @@
-import faiss
-import pickle
-from sentence_transformers import SentenceTransformer
-from read_jd import read_jd
+"""Lazy search entry point for callers that do not use the Streamlit UI."""
 
-print("Loading model...")
-model = SentenceTransformer("all-MiniLM-L6-v2")
+from src.final_ranker import rank_candidates
 
-print("Loading FAISS index...")
-index = faiss.read_index("models/candidate_index.faiss")
 
-print("Loading candidate data...")
-
-with open("models/candidate_data.pkl", "rb") as f:
-    candidates = pickle.load(f)
-
-print("Reading JD...")
-
-jd = read_jd()
-
-print("Creating JD embedding...")
-
-query_embedding = model.encode([jd])
-
-print("Searching...")
-
-distances, indices = index.search(query_embedding, 10)
-
-print("\nTop Matching Candidates\n")
-
-for rank, idx in enumerate(indices[0], start=1):
-
-    candidate = candidates[idx]
-
-    print(
-        f"{rank}. "
-        f"{candidate['profile']['anonymized_name']} "
-        f"({candidate['candidate_id']})"
-    )
+def search_candidates(query: str, top_k: int = 10):
+    return rank_candidates(query, top_k)

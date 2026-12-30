@@ -1,0 +1,2702 @@
+[
+  {
+    "candidate_id": "SYN-0001",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 001",
+      "headline": "Software Engineer | Python, SQL, PostgreSQL",
+      "summary": "Fictional software engineer with 1.7 years of experience. Has worked on projects involving Python, SQL, PostgreSQL, Docker. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Toronto, Canada",
+      "current_title": "Software Engineer",
+      "current_company": "Northstar Workshop (fictional)",
+      "years_of_experience": 1.7
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "SQL",
+        "proficiency": "expert"
+      },
+      {
+        "name": "PostgreSQL",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Docker",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "AWS",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Software Engineer",
+        "company": "Northstar Workshop (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 20,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, SQL, PostgreSQL, Docker, AWS."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0002",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 002",
+      "headline": "Backend Engineer | Python, PyTorch, Transformers",
+      "summary": "Fictional backend engineer with 2.4 years of experience. Has worked on projects involving Python, PyTorch, Transformers, NLP. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Austin, USA",
+      "current_title": "Backend Engineer",
+      "current_company": "Juniper Harbor Labs (fictional)",
+      "years_of_experience": 2.4
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "expert"
+      },
+      {
+        "name": "PyTorch",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Transformers",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "NLP",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Model Evaluation",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Backend Engineer",
+        "company": "Juniper Harbor Labs (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 28,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, PyTorch, Transformers, NLP, Model Evaluation."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0003",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 003",
+      "headline": "Frontend Engineer | TypeScript, React, Node.js",
+      "summary": "Fictional frontend engineer with 3.1 years of experience. Has worked on projects involving TypeScript, React, Node.js, REST APIs. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Dublin, Ireland",
+      "current_title": "Frontend Engineer",
+      "current_company": "Copper Kite Systems (fictional)",
+      "years_of_experience": 3.1
+    },
+    "skills": [
+      {
+        "name": "TypeScript",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "React",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Node.js",
+        "proficiency": "expert"
+      },
+      {
+        "name": "REST APIs",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "PostgreSQL",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Frontend Engineer",
+        "company": "Copper Kite Systems (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 37,
+        "is_current": true,
+        "description": "Delivered fictional projects using TypeScript, React, Node.js, REST APIs, PostgreSQL."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0004",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 004",
+      "headline": "Data Engineer | Java, Spring Boot, Kafka",
+      "summary": "Fictional data engineer with 3.8 years of experience. Has worked on projects involving Java, Spring Boot, Kafka, Kubernetes. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Oslo, Norway",
+      "current_title": "Data Engineer",
+      "current_company": "Mosaic Orchard Tech (fictional)",
+      "years_of_experience": 3.8
+    },
+    "skills": [
+      {
+        "name": "Java",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Spring Boot",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Kafka",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Kubernetes",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Microservices",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Data Engineer",
+        "company": "Mosaic Orchard Tech (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 45,
+        "is_current": true,
+        "description": "Delivered fictional projects using Java, Spring Boot, Kafka, Kubernetes, Microservices."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0005",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 005",
+      "headline": "Machine Learning Engineer | Python, Pandas, Airflow",
+      "summary": "Fictional machine learning engineer with 4.5 years of experience. Has worked on projects involving Python, Pandas, Airflow, dbt. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Wellington, New Zealand",
+      "current_title": "Machine Learning Engineer",
+      "current_company": "Blue Fern Software (fictional)",
+      "years_of_experience": 4.5
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Pandas",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Airflow",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "dbt",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Data Warehousing",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Machine Learning Engineer",
+        "company": "Blue Fern Software (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 54,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, Pandas, Airflow, dbt, Data Warehousing."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0006",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 006",
+      "headline": "Platform Engineer | Go, Kubernetes, Terraform",
+      "summary": "Fictional platform engineer with 5.2 years of experience. Has worked on projects involving Go, Kubernetes, Terraform, AWS. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Remote",
+      "current_title": "Platform Engineer",
+      "current_company": "Northstar Workshop (fictional)",
+      "years_of_experience": 5.2
+    },
+    "skills": [
+      {
+        "name": "Go",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Kubernetes",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Terraform",
+        "proficiency": "expert"
+      },
+      {
+        "name": "AWS",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Observability",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Platform Engineer",
+        "company": "Northstar Workshop (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 62,
+        "is_current": true,
+        "description": "Delivered fictional projects using Go, Kubernetes, Terraform, AWS, Observability."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0007",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 007",
+      "headline": "QA Automation Engineer | Python, scikit-learn, Feature Engineering",
+      "summary": "Fictional qa automation engineer with 5.9 years of experience. Has worked on projects involving Python, scikit-learn, Feature Engineering, MLflow. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Toronto, Canada",
+      "current_title": "QA Automation Engineer",
+      "current_company": "Juniper Harbor Labs (fictional)",
+      "years_of_experience": 5.9
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "scikit-learn",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Feature Engineering",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "MLflow",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Statistics",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "QA Automation Engineer",
+        "company": "Juniper Harbor Labs (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 70,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, scikit-learn, Feature Engineering, MLflow, Statistics."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0008",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 008",
+      "headline": "Analytics Engineer | JavaScript, Vue, CSS",
+      "summary": "Fictional analytics engineer with 6.6 years of experience. Has worked on projects involving JavaScript, Vue, CSS, Accessibility. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Austin, USA",
+      "current_title": "Analytics Engineer",
+      "current_company": "Copper Kite Systems (fictional)",
+      "years_of_experience": 6.6
+    },
+    "skills": [
+      {
+        "name": "JavaScript",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Vue",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "CSS",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Accessibility",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Web Performance",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Analytics Engineer",
+        "company": "Copper Kite Systems (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 79,
+        "is_current": true,
+        "description": "Delivered fictional projects using JavaScript, Vue, CSS, Accessibility, Web Performance."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0009",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 009",
+      "headline": "Cloud Engineer | C#, .NET, Azure",
+      "summary": "Fictional cloud engineer with 7.3 years of experience. Has worked on projects involving C#, .NET, Azure, SQL Server. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Dublin, Ireland",
+      "current_title": "Cloud Engineer",
+      "current_company": "Mosaic Orchard Tech (fictional)",
+      "years_of_experience": 7.3
+    },
+    "skills": [
+      {
+        "name": "C#",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": ".NET",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Azure",
+        "proficiency": "expert"
+      },
+      {
+        "name": "SQL Server",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "CI/CD",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Cloud Engineer",
+        "company": "Mosaic Orchard Tech (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 87,
+        "is_current": true,
+        "description": "Delivered fictional projects using C#, .NET, Azure, SQL Server, CI/CD."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0010",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 010",
+      "headline": "Applied Scientist | Python, FastAPI, Redis",
+      "summary": "Fictional applied scientist with 8.0 years of experience. Has worked on projects involving Python, FastAPI, Redis, Elasticsearch. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Oslo, Norway",
+      "current_title": "Applied Scientist",
+      "current_company": "Blue Fern Software (fictional)",
+      "years_of_experience": 8.0
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "FastAPI",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Redis",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Elasticsearch",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "System Design",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Applied Scientist",
+        "company": "Blue Fern Software (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 96,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, FastAPI, Redis, Elasticsearch, System Design."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0011",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 011",
+      "headline": "Software Engineer | Python, SQL, PostgreSQL",
+      "summary": "Fictional software engineer with 8.7 years of experience. Has worked on projects involving Python, SQL, PostgreSQL, Docker. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Wellington, New Zealand",
+      "current_title": "Software Engineer",
+      "current_company": "Northstar Workshop (fictional)",
+      "years_of_experience": 8.7
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "expert"
+      },
+      {
+        "name": "SQL",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "PostgreSQL",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Docker",
+        "proficiency": "expert"
+      },
+      {
+        "name": "AWS",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Software Engineer",
+        "company": "Northstar Workshop (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 104,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, SQL, PostgreSQL, Docker, AWS."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0012",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 012",
+      "headline": "Backend Engineer | Python, PyTorch, Transformers",
+      "summary": "Fictional backend engineer with 9.4 years of experience. Has worked on projects involving Python, PyTorch, Transformers, NLP. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Remote",
+      "current_title": "Backend Engineer",
+      "current_company": "Juniper Harbor Labs (fictional)",
+      "years_of_experience": 9.4
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "PyTorch",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Transformers",
+        "proficiency": "expert"
+      },
+      {
+        "name": "NLP",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Model Evaluation",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Backend Engineer",
+        "company": "Juniper Harbor Labs (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 112,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, PyTorch, Transformers, NLP, Model Evaluation."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0013",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 013",
+      "headline": "Frontend Engineer | TypeScript, React, Node.js",
+      "summary": "Fictional frontend engineer with 10.1 years of experience. Has worked on projects involving TypeScript, React, Node.js, REST APIs. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Toronto, Canada",
+      "current_title": "Frontend Engineer",
+      "current_company": "Copper Kite Systems (fictional)",
+      "years_of_experience": 10.1
+    },
+    "skills": [
+      {
+        "name": "TypeScript",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "React",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Node.js",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "REST APIs",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "PostgreSQL",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Frontend Engineer",
+        "company": "Copper Kite Systems (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 121,
+        "is_current": true,
+        "description": "Delivered fictional projects using TypeScript, React, Node.js, REST APIs, PostgreSQL."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0014",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 014",
+      "headline": "Data Engineer | Java, Spring Boot, Kafka",
+      "summary": "Fictional data engineer with 10.8 years of experience. Has worked on projects involving Java, Spring Boot, Kafka, Kubernetes. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Austin, USA",
+      "current_title": "Data Engineer",
+      "current_company": "Mosaic Orchard Tech (fictional)",
+      "years_of_experience": 10.8
+    },
+    "skills": [
+      {
+        "name": "Java",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Spring Boot",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Kafka",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Kubernetes",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Microservices",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Data Engineer",
+        "company": "Mosaic Orchard Tech (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 129,
+        "is_current": true,
+        "description": "Delivered fictional projects using Java, Spring Boot, Kafka, Kubernetes, Microservices."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0015",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 015",
+      "headline": "Machine Learning Engineer | Python, Pandas, Airflow",
+      "summary": "Fictional machine learning engineer with 11.5 years of experience. Has worked on projects involving Python, Pandas, Airflow, dbt. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Dublin, Ireland",
+      "current_title": "Machine Learning Engineer",
+      "current_company": "Blue Fern Software (fictional)",
+      "years_of_experience": 11.5
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Pandas",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Airflow",
+        "proficiency": "expert"
+      },
+      {
+        "name": "dbt",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Data Warehousing",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Machine Learning Engineer",
+        "company": "Blue Fern Software (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 138,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, Pandas, Airflow, dbt, Data Warehousing."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0016",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 016",
+      "headline": "Platform Engineer | Go, Kubernetes, Terraform",
+      "summary": "Fictional platform engineer with 12.2 years of experience. Has worked on projects involving Go, Kubernetes, Terraform, AWS. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Oslo, Norway",
+      "current_title": "Platform Engineer",
+      "current_company": "Northstar Workshop (fictional)",
+      "years_of_experience": 12.2
+    },
+    "skills": [
+      {
+        "name": "Go",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Kubernetes",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Terraform",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "AWS",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Observability",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Platform Engineer",
+        "company": "Northstar Workshop (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 146,
+        "is_current": true,
+        "description": "Delivered fictional projects using Go, Kubernetes, Terraform, AWS, Observability."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0017",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 017",
+      "headline": "QA Automation Engineer | Python, scikit-learn, Feature Engineering",
+      "summary": "Fictional qa automation engineer with 12.9 years of experience. Has worked on projects involving Python, scikit-learn, Feature Engineering, MLflow. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Wellington, New Zealand",
+      "current_title": "QA Automation Engineer",
+      "current_company": "Juniper Harbor Labs (fictional)",
+      "years_of_experience": 12.9
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "expert"
+      },
+      {
+        "name": "scikit-learn",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Feature Engineering",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "MLflow",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Statistics",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "QA Automation Engineer",
+        "company": "Juniper Harbor Labs (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 154,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, scikit-learn, Feature Engineering, MLflow, Statistics."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0018",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 018",
+      "headline": "Analytics Engineer | JavaScript, Vue, CSS",
+      "summary": "Fictional analytics engineer with 13.6 years of experience. Has worked on projects involving JavaScript, Vue, CSS, Accessibility. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Remote",
+      "current_title": "Analytics Engineer",
+      "current_company": "Copper Kite Systems (fictional)",
+      "years_of_experience": 13.6
+    },
+    "skills": [
+      {
+        "name": "JavaScript",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Vue",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "CSS",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Accessibility",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Web Performance",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Analytics Engineer",
+        "company": "Copper Kite Systems (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 163,
+        "is_current": true,
+        "description": "Delivered fictional projects using JavaScript, Vue, CSS, Accessibility, Web Performance."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0019",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 019",
+      "headline": "Cloud Engineer | C#, .NET, Azure",
+      "summary": "Fictional cloud engineer with 14.3 years of experience. Has worked on projects involving C#, .NET, Azure, SQL Server. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Toronto, Canada",
+      "current_title": "Cloud Engineer",
+      "current_company": "Mosaic Orchard Tech (fictional)",
+      "years_of_experience": 14.3
+    },
+    "skills": [
+      {
+        "name": "C#",
+        "proficiency": "advanced"
+      },
+      {
+        "name": ".NET",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Azure",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "SQL Server",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "CI/CD",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Cloud Engineer",
+        "company": "Mosaic Orchard Tech (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 171,
+        "is_current": true,
+        "description": "Delivered fictional projects using C#, .NET, Azure, SQL Server, CI/CD."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0020",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 020",
+      "headline": "Applied Scientist | Python, FastAPI, Redis",
+      "summary": "Fictional applied scientist with 1.0 years of experience. Has worked on projects involving Python, FastAPI, Redis, Elasticsearch. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Austin, USA",
+      "current_title": "Applied Scientist",
+      "current_company": "Blue Fern Software (fictional)",
+      "years_of_experience": 1.0
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "expert"
+      },
+      {
+        "name": "FastAPI",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Redis",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Elasticsearch",
+        "proficiency": "expert"
+      },
+      {
+        "name": "System Design",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Applied Scientist",
+        "company": "Blue Fern Software (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 12,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, FastAPI, Redis, Elasticsearch, System Design."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0021",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 021",
+      "headline": "Software Engineer | Python, SQL, PostgreSQL",
+      "summary": "Fictional software engineer with 1.7 years of experience. Has worked on projects involving Python, SQL, PostgreSQL, Docker. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Dublin, Ireland",
+      "current_title": "Software Engineer",
+      "current_company": "Northstar Workshop (fictional)",
+      "years_of_experience": 1.7
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "SQL",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "PostgreSQL",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Docker",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "AWS",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Software Engineer",
+        "company": "Northstar Workshop (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 20,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, SQL, PostgreSQL, Docker, AWS."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0022",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 022",
+      "headline": "Backend Engineer | Python, PyTorch, Transformers",
+      "summary": "Fictional backend engineer with 2.4 years of experience. Has worked on projects involving Python, PyTorch, Transformers, NLP. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Oslo, Norway",
+      "current_title": "Backend Engineer",
+      "current_company": "Juniper Harbor Labs (fictional)",
+      "years_of_experience": 2.4
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "PyTorch",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Transformers",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "NLP",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Model Evaluation",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Backend Engineer",
+        "company": "Juniper Harbor Labs (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 28,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, PyTorch, Transformers, NLP, Model Evaluation."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0023",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 023",
+      "headline": "Frontend Engineer | TypeScript, React, Node.js",
+      "summary": "Fictional frontend engineer with 3.1 years of experience. Has worked on projects involving TypeScript, React, Node.js, REST APIs. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Wellington, New Zealand",
+      "current_title": "Frontend Engineer",
+      "current_company": "Copper Kite Systems (fictional)",
+      "years_of_experience": 3.1
+    },
+    "skills": [
+      {
+        "name": "TypeScript",
+        "proficiency": "expert"
+      },
+      {
+        "name": "React",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Node.js",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "REST APIs",
+        "proficiency": "expert"
+      },
+      {
+        "name": "PostgreSQL",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Frontend Engineer",
+        "company": "Copper Kite Systems (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 37,
+        "is_current": true,
+        "description": "Delivered fictional projects using TypeScript, React, Node.js, REST APIs, PostgreSQL."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0024",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 024",
+      "headline": "Data Engineer | Java, Spring Boot, Kafka",
+      "summary": "Fictional data engineer with 3.8 years of experience. Has worked on projects involving Java, Spring Boot, Kafka, Kubernetes. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Remote",
+      "current_title": "Data Engineer",
+      "current_company": "Mosaic Orchard Tech (fictional)",
+      "years_of_experience": 3.8
+    },
+    "skills": [
+      {
+        "name": "Java",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Spring Boot",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Kafka",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Kubernetes",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Microservices",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Data Engineer",
+        "company": "Mosaic Orchard Tech (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 45,
+        "is_current": true,
+        "description": "Delivered fictional projects using Java, Spring Boot, Kafka, Kubernetes, Microservices."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0025",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 025",
+      "headline": "Machine Learning Engineer | Python, Pandas, Airflow",
+      "summary": "Fictional machine learning engineer with 4.5 years of experience. Has worked on projects involving Python, Pandas, Airflow, dbt. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Toronto, Canada",
+      "current_title": "Machine Learning Engineer",
+      "current_company": "Blue Fern Software (fictional)",
+      "years_of_experience": 4.5
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Pandas",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Airflow",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "dbt",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Data Warehousing",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Machine Learning Engineer",
+        "company": "Blue Fern Software (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 54,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, Pandas, Airflow, dbt, Data Warehousing."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0026",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 026",
+      "headline": "Platform Engineer | Go, Kubernetes, Terraform",
+      "summary": "Fictional platform engineer with 5.2 years of experience. Has worked on projects involving Go, Kubernetes, Terraform, AWS. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Austin, USA",
+      "current_title": "Platform Engineer",
+      "current_company": "Northstar Workshop (fictional)",
+      "years_of_experience": 5.2
+    },
+    "skills": [
+      {
+        "name": "Go",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Kubernetes",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Terraform",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "AWS",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Observability",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Platform Engineer",
+        "company": "Northstar Workshop (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 62,
+        "is_current": true,
+        "description": "Delivered fictional projects using Go, Kubernetes, Terraform, AWS, Observability."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0027",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 027",
+      "headline": "QA Automation Engineer | Python, scikit-learn, Feature Engineering",
+      "summary": "Fictional qa automation engineer with 5.9 years of experience. Has worked on projects involving Python, scikit-learn, Feature Engineering, MLflow. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Dublin, Ireland",
+      "current_title": "QA Automation Engineer",
+      "current_company": "Juniper Harbor Labs (fictional)",
+      "years_of_experience": 5.9
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "scikit-learn",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Feature Engineering",
+        "proficiency": "expert"
+      },
+      {
+        "name": "MLflow",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Statistics",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "QA Automation Engineer",
+        "company": "Juniper Harbor Labs (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 70,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, scikit-learn, Feature Engineering, MLflow, Statistics."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0028",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 028",
+      "headline": "Analytics Engineer | JavaScript, Vue, CSS",
+      "summary": "Fictional analytics engineer with 6.6 years of experience. Has worked on projects involving JavaScript, Vue, CSS, Accessibility. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Oslo, Norway",
+      "current_title": "Analytics Engineer",
+      "current_company": "Copper Kite Systems (fictional)",
+      "years_of_experience": 6.6
+    },
+    "skills": [
+      {
+        "name": "JavaScript",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Vue",
+        "proficiency": "expert"
+      },
+      {
+        "name": "CSS",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Accessibility",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Web Performance",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Analytics Engineer",
+        "company": "Copper Kite Systems (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 79,
+        "is_current": true,
+        "description": "Delivered fictional projects using JavaScript, Vue, CSS, Accessibility, Web Performance."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0029",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 029",
+      "headline": "Cloud Engineer | C#, .NET, Azure",
+      "summary": "Fictional cloud engineer with 7.3 years of experience. Has worked on projects involving C#, .NET, Azure, SQL Server. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Wellington, New Zealand",
+      "current_title": "Cloud Engineer",
+      "current_company": "Mosaic Orchard Tech (fictional)",
+      "years_of_experience": 7.3
+    },
+    "skills": [
+      {
+        "name": "C#",
+        "proficiency": "expert"
+      },
+      {
+        "name": ".NET",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Azure",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "SQL Server",
+        "proficiency": "expert"
+      },
+      {
+        "name": "CI/CD",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Cloud Engineer",
+        "company": "Mosaic Orchard Tech (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 87,
+        "is_current": true,
+        "description": "Delivered fictional projects using C#, .NET, Azure, SQL Server, CI/CD."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0030",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 030",
+      "headline": "Applied Scientist | Python, FastAPI, Redis",
+      "summary": "Fictional applied scientist with 8.0 years of experience. Has worked on projects involving Python, FastAPI, Redis, Elasticsearch. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Remote",
+      "current_title": "Applied Scientist",
+      "current_company": "Blue Fern Software (fictional)",
+      "years_of_experience": 8.0
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "FastAPI",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Redis",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Elasticsearch",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "System Design",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Applied Scientist",
+        "company": "Blue Fern Software (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 96,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, FastAPI, Redis, Elasticsearch, System Design."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0031",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 031",
+      "headline": "Software Engineer | Python, SQL, PostgreSQL",
+      "summary": "Fictional software engineer with 8.7 years of experience. Has worked on projects involving Python, SQL, PostgreSQL, Docker. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Toronto, Canada",
+      "current_title": "Software Engineer",
+      "current_company": "Northstar Workshop (fictional)",
+      "years_of_experience": 8.7
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "SQL",
+        "proficiency": "expert"
+      },
+      {
+        "name": "PostgreSQL",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Docker",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "AWS",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Software Engineer",
+        "company": "Northstar Workshop (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 104,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, SQL, PostgreSQL, Docker, AWS."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0032",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 032",
+      "headline": "Backend Engineer | Python, PyTorch, Transformers",
+      "summary": "Fictional backend engineer with 9.4 years of experience. Has worked on projects involving Python, PyTorch, Transformers, NLP. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Austin, USA",
+      "current_title": "Backend Engineer",
+      "current_company": "Juniper Harbor Labs (fictional)",
+      "years_of_experience": 9.4
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "expert"
+      },
+      {
+        "name": "PyTorch",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Transformers",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "NLP",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Model Evaluation",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Backend Engineer",
+        "company": "Juniper Harbor Labs (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 112,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, PyTorch, Transformers, NLP, Model Evaluation."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0033",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 033",
+      "headline": "Frontend Engineer | TypeScript, React, Node.js",
+      "summary": "Fictional frontend engineer with 10.1 years of experience. Has worked on projects involving TypeScript, React, Node.js, REST APIs. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Dublin, Ireland",
+      "current_title": "Frontend Engineer",
+      "current_company": "Copper Kite Systems (fictional)",
+      "years_of_experience": 10.1
+    },
+    "skills": [
+      {
+        "name": "TypeScript",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "React",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Node.js",
+        "proficiency": "expert"
+      },
+      {
+        "name": "REST APIs",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "PostgreSQL",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Frontend Engineer",
+        "company": "Copper Kite Systems (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 121,
+        "is_current": true,
+        "description": "Delivered fictional projects using TypeScript, React, Node.js, REST APIs, PostgreSQL."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0034",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 034",
+      "headline": "Data Engineer | Java, Spring Boot, Kafka",
+      "summary": "Fictional data engineer with 10.8 years of experience. Has worked on projects involving Java, Spring Boot, Kafka, Kubernetes. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Oslo, Norway",
+      "current_title": "Data Engineer",
+      "current_company": "Mosaic Orchard Tech (fictional)",
+      "years_of_experience": 10.8
+    },
+    "skills": [
+      {
+        "name": "Java",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Spring Boot",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Kafka",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Kubernetes",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Microservices",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Data Engineer",
+        "company": "Mosaic Orchard Tech (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 129,
+        "is_current": true,
+        "description": "Delivered fictional projects using Java, Spring Boot, Kafka, Kubernetes, Microservices."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0035",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 035",
+      "headline": "Machine Learning Engineer | Python, Pandas, Airflow",
+      "summary": "Fictional machine learning engineer with 11.5 years of experience. Has worked on projects involving Python, Pandas, Airflow, dbt. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Wellington, New Zealand",
+      "current_title": "Machine Learning Engineer",
+      "current_company": "Blue Fern Software (fictional)",
+      "years_of_experience": 11.5
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Pandas",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Airflow",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "dbt",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Data Warehousing",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Machine Learning Engineer",
+        "company": "Blue Fern Software (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 138,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, Pandas, Airflow, dbt, Data Warehousing."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0036",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 036",
+      "headline": "Platform Engineer | Go, Kubernetes, Terraform",
+      "summary": "Fictional platform engineer with 12.2 years of experience. Has worked on projects involving Go, Kubernetes, Terraform, AWS. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Remote",
+      "current_title": "Platform Engineer",
+      "current_company": "Northstar Workshop (fictional)",
+      "years_of_experience": 12.2
+    },
+    "skills": [
+      {
+        "name": "Go",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Kubernetes",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Terraform",
+        "proficiency": "expert"
+      },
+      {
+        "name": "AWS",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Observability",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Platform Engineer",
+        "company": "Northstar Workshop (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 146,
+        "is_current": true,
+        "description": "Delivered fictional projects using Go, Kubernetes, Terraform, AWS, Observability."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0037",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 037",
+      "headline": "QA Automation Engineer | Python, scikit-learn, Feature Engineering",
+      "summary": "Fictional qa automation engineer with 12.9 years of experience. Has worked on projects involving Python, scikit-learn, Feature Engineering, MLflow. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Toronto, Canada",
+      "current_title": "QA Automation Engineer",
+      "current_company": "Juniper Harbor Labs (fictional)",
+      "years_of_experience": 12.9
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "scikit-learn",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Feature Engineering",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "MLflow",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Statistics",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "QA Automation Engineer",
+        "company": "Juniper Harbor Labs (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 154,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, scikit-learn, Feature Engineering, MLflow, Statistics."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0038",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 038",
+      "headline": "Analytics Engineer | JavaScript, Vue, CSS",
+      "summary": "Fictional analytics engineer with 13.6 years of experience. Has worked on projects involving JavaScript, Vue, CSS, Accessibility. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Austin, USA",
+      "current_title": "Analytics Engineer",
+      "current_company": "Copper Kite Systems (fictional)",
+      "years_of_experience": 13.6
+    },
+    "skills": [
+      {
+        "name": "JavaScript",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Vue",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "CSS",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Accessibility",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Web Performance",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Analytics Engineer",
+        "company": "Copper Kite Systems (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 163,
+        "is_current": true,
+        "description": "Delivered fictional projects using JavaScript, Vue, CSS, Accessibility, Web Performance."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0039",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 039",
+      "headline": "Cloud Engineer | C#, .NET, Azure",
+      "summary": "Fictional cloud engineer with 14.3 years of experience. Has worked on projects involving C#, .NET, Azure, SQL Server. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Dublin, Ireland",
+      "current_title": "Cloud Engineer",
+      "current_company": "Mosaic Orchard Tech (fictional)",
+      "years_of_experience": 14.3
+    },
+    "skills": [
+      {
+        "name": "C#",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": ".NET",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Azure",
+        "proficiency": "expert"
+      },
+      {
+        "name": "SQL Server",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "CI/CD",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Cloud Engineer",
+        "company": "Mosaic Orchard Tech (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 171,
+        "is_current": true,
+        "description": "Delivered fictional projects using C#, .NET, Azure, SQL Server, CI/CD."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0040",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 040",
+      "headline": "Applied Scientist | Python, FastAPI, Redis",
+      "summary": "Fictional applied scientist with 1.0 years of experience. Has worked on projects involving Python, FastAPI, Redis, Elasticsearch. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Oslo, Norway",
+      "current_title": "Applied Scientist",
+      "current_company": "Blue Fern Software (fictional)",
+      "years_of_experience": 1.0
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "FastAPI",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Redis",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Elasticsearch",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "System Design",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Applied Scientist",
+        "company": "Blue Fern Software (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 12,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, FastAPI, Redis, Elasticsearch, System Design."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0041",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 041",
+      "headline": "Software Engineer | Python, SQL, PostgreSQL",
+      "summary": "Fictional software engineer with 1.7 years of experience. Has worked on projects involving Python, SQL, PostgreSQL, Docker. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Wellington, New Zealand",
+      "current_title": "Software Engineer",
+      "current_company": "Northstar Workshop (fictional)",
+      "years_of_experience": 1.7
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "expert"
+      },
+      {
+        "name": "SQL",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "PostgreSQL",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Docker",
+        "proficiency": "expert"
+      },
+      {
+        "name": "AWS",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Software Engineer",
+        "company": "Northstar Workshop (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 20,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, SQL, PostgreSQL, Docker, AWS."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0042",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 042",
+      "headline": "Backend Engineer | Python, PyTorch, Transformers",
+      "summary": "Fictional backend engineer with 2.4 years of experience. Has worked on projects involving Python, PyTorch, Transformers, NLP. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Remote",
+      "current_title": "Backend Engineer",
+      "current_company": "Juniper Harbor Labs (fictional)",
+      "years_of_experience": 2.4
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "PyTorch",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Transformers",
+        "proficiency": "expert"
+      },
+      {
+        "name": "NLP",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Model Evaluation",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Backend Engineer",
+        "company": "Juniper Harbor Labs (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 28,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, PyTorch, Transformers, NLP, Model Evaluation."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0043",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 043",
+      "headline": "Frontend Engineer | TypeScript, React, Node.js",
+      "summary": "Fictional frontend engineer with 3.1 years of experience. Has worked on projects involving TypeScript, React, Node.js, REST APIs. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Toronto, Canada",
+      "current_title": "Frontend Engineer",
+      "current_company": "Copper Kite Systems (fictional)",
+      "years_of_experience": 3.1
+    },
+    "skills": [
+      {
+        "name": "TypeScript",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "React",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Node.js",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "REST APIs",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "PostgreSQL",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Frontend Engineer",
+        "company": "Copper Kite Systems (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 37,
+        "is_current": true,
+        "description": "Delivered fictional projects using TypeScript, React, Node.js, REST APIs, PostgreSQL."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0044",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 044",
+      "headline": "Data Engineer | Java, Spring Boot, Kafka",
+      "summary": "Fictional data engineer with 3.8 years of experience. Has worked on projects involving Java, Spring Boot, Kafka, Kubernetes. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Austin, USA",
+      "current_title": "Data Engineer",
+      "current_company": "Mosaic Orchard Tech (fictional)",
+      "years_of_experience": 3.8
+    },
+    "skills": [
+      {
+        "name": "Java",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Spring Boot",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Kafka",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Kubernetes",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Microservices",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Data Engineer",
+        "company": "Mosaic Orchard Tech (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 45,
+        "is_current": true,
+        "description": "Delivered fictional projects using Java, Spring Boot, Kafka, Kubernetes, Microservices."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0045",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 045",
+      "headline": "Machine Learning Engineer | Python, Pandas, Airflow",
+      "summary": "Fictional machine learning engineer with 4.5 years of experience. Has worked on projects involving Python, Pandas, Airflow, dbt. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Dublin, Ireland",
+      "current_title": "Machine Learning Engineer",
+      "current_company": "Blue Fern Software (fictional)",
+      "years_of_experience": 4.5
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Pandas",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Airflow",
+        "proficiency": "expert"
+      },
+      {
+        "name": "dbt",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Data Warehousing",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Machine Learning Engineer",
+        "company": "Blue Fern Software (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 54,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, Pandas, Airflow, dbt, Data Warehousing."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0046",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 046",
+      "headline": "Platform Engineer | Go, Kubernetes, Terraform",
+      "summary": "Fictional platform engineer with 5.2 years of experience. Has worked on projects involving Go, Kubernetes, Terraform, AWS. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Oslo, Norway",
+      "current_title": "Platform Engineer",
+      "current_company": "Northstar Workshop (fictional)",
+      "years_of_experience": 5.2
+    },
+    "skills": [
+      {
+        "name": "Go",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Kubernetes",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Terraform",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "AWS",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Observability",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Platform Engineer",
+        "company": "Northstar Workshop (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 62,
+        "is_current": true,
+        "description": "Delivered fictional projects using Go, Kubernetes, Terraform, AWS, Observability."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0047",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 047",
+      "headline": "QA Automation Engineer | Python, scikit-learn, Feature Engineering",
+      "summary": "Fictional qa automation engineer with 5.9 years of experience. Has worked on projects involving Python, scikit-learn, Feature Engineering, MLflow. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Wellington, New Zealand",
+      "current_title": "QA Automation Engineer",
+      "current_company": "Juniper Harbor Labs (fictional)",
+      "years_of_experience": 5.9
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "expert"
+      },
+      {
+        "name": "scikit-learn",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Feature Engineering",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "MLflow",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Statistics",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "QA Automation Engineer",
+        "company": "Juniper Harbor Labs (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 70,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, scikit-learn, Feature Engineering, MLflow, Statistics."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0048",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 048",
+      "headline": "Analytics Engineer | JavaScript, Vue, CSS",
+      "summary": "Fictional analytics engineer with 6.6 years of experience. Has worked on projects involving JavaScript, Vue, CSS, Accessibility. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Remote",
+      "current_title": "Analytics Engineer",
+      "current_company": "Copper Kite Systems (fictional)",
+      "years_of_experience": 6.6
+    },
+    "skills": [
+      {
+        "name": "JavaScript",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Vue",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "CSS",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Accessibility",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Web Performance",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Analytics Engineer",
+        "company": "Copper Kite Systems (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 79,
+        "is_current": true,
+        "description": "Delivered fictional projects using JavaScript, Vue, CSS, Accessibility, Web Performance."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0049",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 049",
+      "headline": "Cloud Engineer | C#, .NET, Azure",
+      "summary": "Fictional cloud engineer with 7.3 years of experience. Has worked on projects involving C#, .NET, Azure, SQL Server. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Toronto, Canada",
+      "current_title": "Cloud Engineer",
+      "current_company": "Mosaic Orchard Tech (fictional)",
+      "years_of_experience": 7.3
+    },
+    "skills": [
+      {
+        "name": "C#",
+        "proficiency": "advanced"
+      },
+      {
+        "name": ".NET",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Azure",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "SQL Server",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "CI/CD",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Cloud Engineer",
+        "company": "Mosaic Orchard Tech (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 87,
+        "is_current": true,
+        "description": "Delivered fictional projects using C#, .NET, Azure, SQL Server, CI/CD."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0050",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 050",
+      "headline": "Applied Scientist | Python, FastAPI, Redis",
+      "summary": "Fictional applied scientist with 8.0 years of experience. Has worked on projects involving Python, FastAPI, Redis, Elasticsearch. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Austin, USA",
+      "current_title": "Applied Scientist",
+      "current_company": "Blue Fern Software (fictional)",
+      "years_of_experience": 8.0
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "expert"
+      },
+      {
+        "name": "FastAPI",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Redis",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Elasticsearch",
+        "proficiency": "expert"
+      },
+      {
+        "name": "System Design",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Applied Scientist",
+        "company": "Blue Fern Software (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 96,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, FastAPI, Redis, Elasticsearch, System Design."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0051",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 051",
+      "headline": "Software Engineer | Python, SQL, PostgreSQL",
+      "summary": "Fictional software engineer with 8.7 years of experience. Has worked on projects involving Python, SQL, PostgreSQL, Docker. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Dublin, Ireland",
+      "current_title": "Software Engineer",
+      "current_company": "Northstar Workshop (fictional)",
+      "years_of_experience": 8.7
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "SQL",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "PostgreSQL",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Docker",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "AWS",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Software Engineer",
+        "company": "Northstar Workshop (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 104,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, SQL, PostgreSQL, Docker, AWS."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0052",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 052",
+      "headline": "Backend Engineer | Python, PyTorch, Transformers",
+      "summary": "Fictional backend engineer with 9.4 years of experience. Has worked on projects involving Python, PyTorch, Transformers, NLP. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Oslo, Norway",
+      "current_title": "Backend Engineer",
+      "current_company": "Juniper Harbor Labs (fictional)",
+      "years_of_experience": 9.4
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "PyTorch",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Transformers",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "NLP",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Model Evaluation",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Backend Engineer",
+        "company": "Juniper Harbor Labs (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 112,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, PyTorch, Transformers, NLP, Model Evaluation."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0053",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 053",
+      "headline": "Frontend Engineer | TypeScript, React, Node.js",
+      "summary": "Fictional frontend engineer with 10.1 years of experience. Has worked on projects involving TypeScript, React, Node.js, REST APIs. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Wellington, New Zealand",
+      "current_title": "Frontend Engineer",
+      "current_company": "Copper Kite Systems (fictional)",
+      "years_of_experience": 10.1
+    },
+    "skills": [
+      {
+        "name": "TypeScript",
+        "proficiency": "expert"
+      },
+      {
+        "name": "React",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Node.js",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "REST APIs",
+        "proficiency": "expert"
+      },
+      {
+        "name": "PostgreSQL",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Frontend Engineer",
+        "company": "Copper Kite Systems (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 121,
+        "is_current": true,
+        "description": "Delivered fictional projects using TypeScript, React, Node.js, REST APIs, PostgreSQL."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0054",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 054",
+      "headline": "Data Engineer | Java, Spring Boot, Kafka",
+      "summary": "Fictional data engineer with 10.8 years of experience. Has worked on projects involving Java, Spring Boot, Kafka, Kubernetes. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Remote",
+      "current_title": "Data Engineer",
+      "current_company": "Mosaic Orchard Tech (fictional)",
+      "years_of_experience": 10.8
+    },
+    "skills": [
+      {
+        "name": "Java",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Spring Boot",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Kafka",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Kubernetes",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Microservices",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Data Engineer",
+        "company": "Mosaic Orchard Tech (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 129,
+        "is_current": true,
+        "description": "Delivered fictional projects using Java, Spring Boot, Kafka, Kubernetes, Microservices."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0055",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 055",
+      "headline": "Machine Learning Engineer | Python, Pandas, Airflow",
+      "summary": "Fictional machine learning engineer with 11.5 years of experience. Has worked on projects involving Python, Pandas, Airflow, dbt. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Toronto, Canada",
+      "current_title": "Machine Learning Engineer",
+      "current_company": "Blue Fern Software (fictional)",
+      "years_of_experience": 11.5
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Pandas",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Airflow",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "dbt",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Data Warehousing",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Machine Learning Engineer",
+        "company": "Blue Fern Software (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 138,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, Pandas, Airflow, dbt, Data Warehousing."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0056",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 056",
+      "headline": "Platform Engineer | Go, Kubernetes, Terraform",
+      "summary": "Fictional platform engineer with 12.2 years of experience. Has worked on projects involving Go, Kubernetes, Terraform, AWS. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Austin, USA",
+      "current_title": "Platform Engineer",
+      "current_company": "Northstar Workshop (fictional)",
+      "years_of_experience": 12.2
+    },
+    "skills": [
+      {
+        "name": "Go",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Kubernetes",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Terraform",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "AWS",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Observability",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Platform Engineer",
+        "company": "Northstar Workshop (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 146,
+        "is_current": true,
+        "description": "Delivered fictional projects using Go, Kubernetes, Terraform, AWS, Observability."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0057",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 057",
+      "headline": "QA Automation Engineer | Python, scikit-learn, Feature Engineering",
+      "summary": "Fictional qa automation engineer with 12.9 years of experience. Has worked on projects involving Python, scikit-learn, Feature Engineering, MLflow. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Dublin, Ireland",
+      "current_title": "QA Automation Engineer",
+      "current_company": "Juniper Harbor Labs (fictional)",
+      "years_of_experience": 12.9
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "scikit-learn",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Feature Engineering",
+        "proficiency": "expert"
+      },
+      {
+        "name": "MLflow",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Statistics",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "QA Automation Engineer",
+        "company": "Juniper Harbor Labs (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 154,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, scikit-learn, Feature Engineering, MLflow, Statistics."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0058",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 058",
+      "headline": "Analytics Engineer | JavaScript, Vue, CSS",
+      "summary": "Fictional analytics engineer with 13.6 years of experience. Has worked on projects involving JavaScript, Vue, CSS, Accessibility. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Oslo, Norway",
+      "current_title": "Analytics Engineer",
+      "current_company": "Copper Kite Systems (fictional)",
+      "years_of_experience": 13.6
+    },
+    "skills": [
+      {
+        "name": "JavaScript",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Vue",
+        "proficiency": "expert"
+      },
+      {
+        "name": "CSS",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Accessibility",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Web Performance",
+        "proficiency": "expert"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Analytics Engineer",
+        "company": "Copper Kite Systems (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 163,
+        "is_current": true,
+        "description": "Delivered fictional projects using JavaScript, Vue, CSS, Accessibility, Web Performance."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0059",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 059",
+      "headline": "Cloud Engineer | C#, .NET, Azure",
+      "summary": "Fictional cloud engineer with 14.3 years of experience. Has worked on projects involving C#, .NET, Azure, SQL Server. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Wellington, New Zealand",
+      "current_title": "Cloud Engineer",
+      "current_company": "Mosaic Orchard Tech (fictional)",
+      "years_of_experience": 14.3
+    },
+    "skills": [
+      {
+        "name": "C#",
+        "proficiency": "expert"
+      },
+      {
+        "name": ".NET",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "Azure",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "SQL Server",
+        "proficiency": "expert"
+      },
+      {
+        "name": "CI/CD",
+        "proficiency": "intermediate"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Cloud Engineer",
+        "company": "Mosaic Orchard Tech (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 171,
+        "is_current": true,
+        "description": "Delivered fictional projects using C#, .NET, Azure, SQL Server, CI/CD."
+      }
+    ]
+  },
+  {
+    "candidate_id": "SYN-0060",
+    "profile": {
+      "anonymized_name": "Fictional Candidate 060",
+      "headline": "Applied Scientist | Python, FastAPI, Redis",
+      "summary": "Fictional applied scientist with 1.0 years of experience. Has worked on projects involving Python, FastAPI, Redis, Elasticsearch. Interested in collaborative product engineering and practical, maintainable systems.",
+      "location": "Remote",
+      "current_title": "Applied Scientist",
+      "current_company": "Blue Fern Software (fictional)",
+      "years_of_experience": 1.0
+    },
+    "skills": [
+      {
+        "name": "Python",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "FastAPI",
+        "proficiency": "advanced"
+      },
+      {
+        "name": "Redis",
+        "proficiency": "expert"
+      },
+      {
+        "name": "Elasticsearch",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "System Design",
+        "proficiency": "advanced"
+      }
+    ],
+    "career_history": [
+      {
+        "title": "Applied Scientist",
+        "company": "Blue Fern Software (fictional)",
+        "start_date": "2021-01-01",
+        "end_date": null,
+        "duration_months": 12,
+        "is_current": true,
+        "description": "Delivered fictional projects using Python, FastAPI, Redis, Elasticsearch, System Design."
+      }
+    ]
+  }
+]

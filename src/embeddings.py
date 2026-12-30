@@ -1,117 +1,35 @@
-def generate_reason(candidate, jd_text=""):
+"""Embedding model loading and candidate text preparation."""
 
-    reasons = []
+from __future__ import annotations
 
-    # ----------------------------------
-    # Experience
-    # ----------------------------------
+import os
+from typing import Any
 
-    exp = candidate.get("experience", 0)
+MODEL_NAME = os.getenv("PROMPTLY_EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+DEFAULT_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+MODEL_REVISION = os.getenv("PROMPTLY_EMBEDDING_REVISION", DEFAULT_REVISION if MODEL_NAME == "sentence-transformers/all-MiniLM-L6-v2" else "")
+MODEL_ID = MODEL_NAME + "@" + (MODEL_REVISION or "default")
 
-    if exp >= 6:
-        reasons.append(f"{exp} years of relevant experience")
 
-    elif exp >= 4:
-        reasons.append(f"{exp} years of industry experience")
-
-    # ----------------------------------
-    # Semantic Match
-    # ----------------------------------
-
-    semantic = candidate.get("semantic", 0)
-
-    if semantic >= 0.85:
-        reasons.append("excellent semantic match with the JD")
-
-    elif semantic >= 0.70:
-        reasons.append("strong semantic similarity to the JD")
-
-    # ----------------------------------
-    # Skills
-    # ----------------------------------
-
-    skills = [s.lower() for s in candidate.get("skills", [])]
-
-    important = [
-        "python",
-        "faiss",
-        "embedding",
-        "embeddings",
-        "retrieval",
-        "ranking",
-        "machine learning",
-        "deep learning",
-        "llm",
-        "rag",
-        "transformers"
+def candidate_to_text(candidate: dict[str, Any]) -> str:
+    profile = candidate.get("profile") or {}
+    skills = candidate.get("skills") or []
+    history = candidate.get("career_history") or []
+    skill_names = [skill.get("name", "") for skill in skills if isinstance(skill, dict) and skill.get("name")]
+    jobs = [
+        " ".join(str(job.get(key, "")) for key in ("title", "description"))
+        for job in history if isinstance(job, dict)
     ]
+    fields = [
+        profile.get("headline", ""), profile.get("current_title", ""),
+        profile.get("summary", ""), "Skills: " + ", ".join(skill_names),
+        "Career history: " + " ".join(jobs),
+    ]
+    return "\n".join(str(value) for value in fields if value)
 
-    matched = []
 
-    for skill in important:
+def load_embedding_model():
+    # Import only when needed so data utilities and tests have no model side effects.
+    from sentence_transformers import SentenceTransformer
 
-        if skill in skills:
-
-            matched.append(skill)
-
-    if matched:
-
-        reasons.append(
-            "skills include " + ", ".join(matched[:4])
-        )
-
-    # ----------------------------------
-    # Company
-    # ----------------------------------
-
-    company = candidate.get("company", "")
-
-    if company:
-
-        reasons.append(
-            f"currently working at {company}"
-        )
-
-    # ----------------------------------
-    # Behavior
-    # ----------------------------------
-
-    behavior = candidate.get("behavior", 0)
-
-    if behavior > 0.75:
-
-        reasons.append(
-            "high recruiter engagement signals"
-        )
-
-    # ----------------------------------
-    # Weakness
-    # ----------------------------------
-
-    weaknesses = []
-
-    if semantic < 0.60:
-
-        weaknesses.append(
-            "moderate semantic alignment"
-        )
-
-    if exp < 5:
-
-        weaknesses.append(
-            "slightly below preferred experience range"
-        )
-
-    # ----------------------------------
-    # Final sentence
-    # ----------------------------------
-
-    text = ". ".join(reasons)
-
-    if weaknesses:
-
-        text += ". Minor concern: "
-
-        text += ", ".join(weaknesses)
-
-    return text + "."
+    return SentenceTransformer(MODEL_NAME, revision=MODEL_REVISION or None)

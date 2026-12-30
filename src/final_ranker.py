@@ -1,192 +1,129 @@
-
-import faiss
-import pickle
-
-from sentence_transformers import SentenceTransformer
-from sklearn.metrics.pairwise import cosine_similarity
-
-from src.rule_score import calculate_rule_score
-from src.read_jd import read_jd
-from src.company_score import company_score
-from src.experience_score import experience_score
-from src.honeypot_detector import honeypot_penalty
-from src.jd_analyzer import analyze_jd
-
-# -----------------------------------
-# Load Everything Once
-# -----------------------------------
-
-print("Loading Sentence Transformer...")
-model = SentenceTransformer("all-MiniLM-L6-v2")
-
-print("Loading FAISS Index...")
-index = faiss.read_index("models/candidate_index.faiss")
-
-print("Loading Candidate Data...")
-with open("models/candidate_data.pkl", "rb") as f:
-    candidates = pickle.load(f)
-print(f"Loaded {len(candidates):,} candidate profiles.")
-
-print("Loading Candidate Embeddings...")
-with open("models/candidate_embeddings.pkl", "rb") as f:
-    embeddings = pickle.load(f)
-
-print("Recruiter AI Ready!\n")
-
-print(f"Loaded {len(embeddings):,} candidate embeddings.")
-
-# -----------------------------------
-# Recruiter Behavior Score
-# -----------------------------------
-
-def recruiter_score(signals):
-
-    score = 0
-
-    if signals["open_to_work_flag"]:
-        score += 0.25
-
-    score += signals["recruiter_response_rate"] * 0.20
-    score += min(signals["github_activity_score"] / 10, 1) * 0.15
-    score += min(signals["profile_completeness_score"] / 100, 1) * 0.10
-    score += min(signals["interview_completion_rate"], 1) * 0.15
-    score += min(signals["offer_acceptance_rate"], 1) * 0.10
-    score += min(signals["saved_by_recruiters_30d"] / 10, 1) * 0.05
-    score += min(signals["search_appearance_30d"] / 300, 1) * 0.05
-
-    notice = signals["notice_period_days"]
-
-    if notice <= 30:
-        score += 0.10
-    elif notice <= 60:
-        score += 0.05
-
-    return min(score, 1)
-
-
-# -----------------------------------
-# Main Ranking Function
-# -----------------------------------
-
-def rank_candidates(jd_text, top_k=10):
-    weights = analyze_jd(jd_text)
-    # Create JD embedding
-    jd_embedding = model.encode([jd_text])
-
-    # Search top candidates using FAISS
-    distances, indices = index.search(
-    jd_embedding,
-    len(candidates)
-)
-
-    results = []
-
-    for idx in indices[0]:
-
-        candidate = candidates[idx]
-
-        candidate_embedding = embeddings[idx].reshape(1, -1)
-
-        semantic_score = cosine_similarity(
-            jd_embedding,
-            candidate_embedding
-        )[0][0]
-
-        rule_score = calculate_rule_score(
-           candidate,
-        jd_text
-        ) / 100
-
-        behavior_score = recruiter_score(
-            candidate["redrob_signals"]
-        )
-        company = company_score(candidate)
-        exp_score = experience_score(candidate)
-        penalty = honeypot_penalty(candidate)
-      
-        final_score = (
-
-    weights["semantic"] * semantic_score +
-
-    weights["rule"] * rule_score +
-
-    weights["behavior"] * behavior_score +
-
-    weights["company"] * (company / 20) +
-
-    weights["experience"] * (exp_score / 30)
-
-)
-   
-        final_score -= penalty * 0.02
-
-        final_score = max(final_score, 0)
-
-        profile = candidate["profile"]
-
-        skills = [
-            skill["name"]
-            for skill in candidate["skills"]
-        ]
-
-        results.append({
-
-            "candidate_id": candidate["candidate_id"],
-
-            "name": profile["anonymized_name"],
-
-            "headline": profile["headline"],
-
-            "current_title": profile["current_title"],
-
-            "company": profile["current_company"],
-
-            "experience": profile["years_of_experience"],
-
-            "location": profile["location"],
-
-            "skills": skills,
-
-            "semantic": round(float(semantic_score), 3),
-
-            "rule": round(rule_score, 3),
-
-            "behavior": round(behavior_score, 3),
-
-            "final": round(float(final_score), 3),
-
-
-        })
-
-    results.sort(
-        key=lambda x: x["final"],
-        reverse=True
-    )
-
-    return results[:top_k]
-
-
-
-# -----------------------------------
-# Terminal Testing
-# -----------------------------------
-
-if __name__ == "__main__":
-
-    from src.read_jd import read_jd
-
-    jd = read_jd()
-
-    results = rank_candidates(jd)
-
-    print("\nTop Candidates\n")
-
-    for i, r in enumerate(results, 1):
-
-        print(
-            f"{i}. {r['name']} | "
-            f"Final: {r['final']} | "
-            f"Semantic: {r['semantic']} | "
-            f"Rule: {r['rule']} | "
-            f"Behavior: {r['behavior']}"
-        )
+"""Lazy, explainable candidate matching for the local Streamlit demo."""
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from src.candidate_data import DEFAULT_DATA_PATH, load_candidates
+from src.embeddings import MODEL_ID, load_embedding_model
+from src.index_store import ensure_index
+
+
+def _skill_terms(candidates: list[dict[str, Any]]) -> list[str]:
+    terms = {skill.get("name", "").strip() for candidate in candidates
+             for skill in candidate.get("skills", []) if isinstance(skill, dict) and skill.get("name", "").strip()}
+    return sorted(terms, key=lambda term: (-len(term), term.casefold()))
+
+
+def _requested_experience(jd_text: str) -> tuple[float, float] | None:
+    patterns = [r"(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s*(?:years|yrs)",
+                r"at least\s+(\d+(?:\.\d+)?)\s*(?:years|yrs)"]
+    match = re.search(patterns[0], jd_text, flags=re.IGNORECASE)
+    if match:
+        return float(match.group(1)), float(match.group(2))
+    match = re.search(patterns[1], jd_text, flags=re.IGNORECASE)
+    if match:
+        return float(match.group(1)), float("inf")
+    return None
+
+
+class CandidateRanker:
+    def __init__(self, candidates: list[dict[str, Any]], model, index):
+        self.candidates = candidates
+        self.model = model
+        self.index = index
+        self.skills = _skill_terms(candidates)
+
+    def rank(self, jd_text: str, top_k: int = 10) -> list[dict[str, Any]]:
+        if not isinstance(jd_text, str) or not jd_text.strip():
+            raise ValueError("Enter a job description before searching.")
+        if not isinstance(top_k, int) or top_k < 1:
+            raise ValueError("top_k must be a positive integer.")
+        query = self.model.encode([jd_text.strip()], convert_to_numpy=True, normalize_embeddings=True)
+        # Retrieve the full small demo pool, then apply transparent criterion scoring.
+        _, indices = self.index.search(query.astype("float32"), len(self.candidates))
+        requested = [term for term in self.skills
+                     if re.search(r"(?<![\w])" + re.escape(term) + r"(?![\w])", jd_text, flags=re.IGNORECASE)]
+        experience_range = _requested_experience(jd_text)
+        results = []
+        for raw_index in indices[0]:
+            candidate = self.candidates[int(raw_index)]
+            profile = candidate.get("profile") or {}
+            candidate_skills = {item.get("name", "").casefold() for item in candidate.get("skills", []) if isinstance(item, dict)}
+            matched = [term for term in requested if term.casefold() in candidate_skills]
+            skill_score = len(matched) / len(requested) if requested else None
+            semantic_score = float(query[0] @ self._embedding_at(int(raw_index)))
+            experience = profile.get("years_of_experience")
+            experience_match = None
+            if experience_range is not None and isinstance(experience, (int, float)):
+                experience_match = float(experience_range[0] <= experience <= experience_range[1])
+            # Report the semantic score when JD criteria are absent. Otherwise combine only
+            # the explicit criteria that were actually recognized in the JD.
+            if skill_score is None and experience_match is None:
+                final_score = semantic_score
+            else:
+                components = [(semantic_score, 0.75)]
+                if skill_score is not None:
+                    components.append((skill_score, 0.20))
+                if experience_match is not None:
+                    components.append((experience_match, 0.05))
+                weight = sum(item[1] for item in components)
+                final_score = sum(score * part for score, part in components) / weight
+            result = {
+                "candidate_id": candidate["candidate_id"],
+                "name": profile.get("anonymized_name", candidate["candidate_id"]),
+                "headline": profile.get("headline", "Candidate profile"),
+                "current_title": profile.get("current_title", "Not provided"),
+                "company": profile.get("current_company", "Not provided"),
+                "experience": experience,
+                "location": profile.get("location", "Not provided"),
+                "skills": [item.get("name", "") for item in candidate.get("skills", []) if isinstance(item, dict) and item.get("name")],
+                "semantic": round(semantic_score, 4),
+                "rule": round(skill_score, 4) if skill_score is not None else None,
+                "matched_skills": matched,
+                "requested_skills": requested,
+                "experience_match": experience_match,
+                "final": round(float(final_score), 4),
+            }
+            result["reason"] = explain_match(result)
+            results.append(result)
+        results.sort(key=lambda row: (-row["final"], row["candidate_id"]))
+        return results[:min(top_k, len(results))]
+
+    def _embedding_at(self, position: int):
+        # FAISS is the source of retrieval order. This helper computes cosine against the
+        # cached normalized matrix attached by the service factory.
+        return self.embeddings[position]
+
+
+def explain_match(candidate: dict[str, Any]) -> str:
+    parts = [f"Semantic similarity: {candidate['semantic']:.2f}."]
+    if candidate.get("requested_skills"):
+        if candidate.get("matched_skills"):
+            parts.append("Matched listed skills: " + ", ".join(candidate["matched_skills"]) + ".")
+        else:
+            parts.append("No requested skills recognized from this profile's listed skills.")
+    if candidate.get("experience_match") is not None:
+        parts.append("Experience falls within the stated range." if candidate["experience_match"] else "Experience falls outside the stated range.")
+    return " ".join(parts) + " Review the profile and source information before making any decision."
+
+
+def create_ranker(data_path=DEFAULT_DATA_PATH, artifact_dir="models", force_rebuild=False, model=None):
+    candidates = load_candidates(data_path)
+    model = model or load_embedding_model()
+    index, embeddings = ensure_index(candidates, model, MODEL_ID, artifact_dir, force_rebuild)
+    ranker = CandidateRanker(candidates, model, index)
+    ranker.embeddings = embeddings
+    return ranker
+
+
+_default_ranker = None
+
+
+def rank_candidates(jd_text: str, top_k: int = 10):
+    """Backward-compatible entry point; initializes model and artifacts on first call."""
+    global _default_ranker
+    if _default_ranker is None:
+        _default_ranker = create_ranker()
+    return _default_ranker.rank(jd_text, top_k)

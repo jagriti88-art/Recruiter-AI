@@ -1,17 +1,8 @@
+"""Read a user-supplied job description from DOCX."""
 from docx import Document
 
-def read_jd(docx_path="data/job_description.docx"):
+
+def read_jd(docx_path):
     doc = Document(docx_path)
-
-    text = []
-
-    for para in doc.paragraphs:
-        if para.text.strip():
-            text.append(para.text)
-
-    return "\n".join(text)
-
-
-if __name__ == "__main__":
-    jd = read_jd()
-    print(jd[:1000])   # Print first 1000 characters
+    return "\n".join([p.text for p in doc.paragraphs if p.text.strip()] +
+                     [c.text for t in doc.tables for r in t.rows for c in r.cells if c.text.strip()])

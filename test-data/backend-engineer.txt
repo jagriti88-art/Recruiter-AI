@@ -1,0 +1,4 @@
+Backend Engineer
+Location: Toronto
+
+Build and maintain Python and FastAPI services using PostgreSQL and Docker. Experience with AWS and Redis is helpful. We are looking for 3-7 years of professional experience. Responsibilities include API testing, service design and production support.

@@ -1,0 +1,4 @@
+Frontend Engineer
+Location: Remote
+
+Build accessible React and TypeScript interfaces with CSS. Experience with Figma and responsive design is helpful. We are looking for at least 4 years of professional experience.
