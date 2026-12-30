@@ -1,3 +1,11 @@
+# Product transformation
+
+The workspace includes structured job requirements and resume review, paginated candidate search, persistent pipeline stages and tags, notes, activity, comparison snapshots, recruiter reviews, reporting and workspace preferences. The workflow migration preserves existing shortlists as applications.
+
+Scoring uses configurable, versioned weights with explicit missing evidence. Private resume originals are retained for new uploads. Security controls include tenant-scoped routes, role checks, upload limits, per-process rate limits and audit events.
+
+Deployment and operational guidance is in DEPLOYMENT.md, SECURITY.md, ARCHITECTURE.md and USER_GUIDE.md. The historical inventory below describes the earlier checkpoint.
+
 # Working tree file inventory
 
 This inventory compares the working tree with the original HEAD. It includes changes already present when work began.

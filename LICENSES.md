@@ -1,5 +1,13 @@
 # Third-party licenses and provenance
 
+## Commercial release review
+
+The repository has no root source-code license granting commercial redistribution rights. Obtain permission from the relevant rights holders before distribution. The tracked historical synthetic dataset and Git history require provenance review. The container build excludes the data directory and historical assets.
+
+The interface uses system fonts, CSS artwork and Lucide icons. Review bundled dependency notices and the licenses of base images and model revisions for each release. User-provided resumes require appropriate authorization and handling.
+
+## Component inventory
+
 This inventory covers major components. Review the full dependency trees and their notices for each release.
 
 | Component | License information |

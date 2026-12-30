@@ -29,13 +29,17 @@ def parse_resume(filename, data):
                     raise ValueError("Encrypted document")
             doc = Document(BytesIO(data))
             text = "\n".join([p.text for p in doc.paragraphs] + [c.text for t in doc.tables for r in t.rows for c in r.cells])
+        elif ext == "txt":
+            text = data.decode("utf-8-sig")
+            if any(ord(c) < 32 and c not in "\n\r\t" for c in text) or text.startswith(("%PDF", "PK")):
+                raise ValueError("Not a plain text document")
         else:
-            raise ValueError("Only genuine PDF and DOCX files are supported")
+            raise ValueError("Unsupported file type")
         text = text.strip()[:100000]
         if not text:
             raise ValueError("No text found; scanned PDFs require OCR before upload")
     except Exception as exc:
-        raise HTTPException(422, "Could not parse this PDF or DOCX. Scanned PDFs require OCR before upload.") from exc
+        raise HTTPException(422, "Could not parse this PDF, DOCX or UTF-8 TXT. Scanned PDFs require OCR.") from exc
     email = re.search(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", text)
     years = re.search(r"(\d+(?:\.\d+)?)\+?\s*years?\s+(?:of\s+)?(?:professional\s+)?experience", text, re.I)
     first_line = next((line.strip() for line in text.splitlines() if line.strip()), "")
@@ -43,5 +47,38 @@ def parse_resume(filename, data):
     skills = extract_skills(text)
     experience = float(years[1]) if years and float(years[1]) <= 80 else None
     confidence = round((int(name != "Review candidate name") + int(bool(email)) + int(bool(skills)) + int(experience is not None)) / 4, 2)
+    details = extract_sections(text)
     return filename, text, confidence, {"name": name, "email": email[0] if email else "", "skills": skills,
-                                       "experience": experience, "summary": text[:6000], "headline": "", "location": ""}
+                                       "experience": experience, "summary": text[:6000], "headline": "", "location": "",
+                                       "details": details}
+
+
+def extract_sections(text):
+    """Extract explicitly labeled sections; unrecognized content stays in source text."""
+    headings = {"education": "education", "certifications": "qualifications", "qualifications": "qualifications",
+                "projects": "projects", "selected projects": "projects", "work experience": "work",
+                "employment history": "work", "experience": "work"}
+    result = {"education": [], "qualifications": [], "projects": [], "work": []}
+    section = None
+    for line in text.splitlines():
+        line = line.strip().lstrip("•- ").strip()
+        if not line:
+            continue
+        key = line.rstrip(":").casefold()
+        if key in headings:
+            section = headings[key]
+        elif key in ("skills", "summary", "professional summary", "contact"):
+            section = None
+        elif section and section != "work" and len(result[section]) < 50:
+            result[section].append(line[:3000])
+        elif section == "work" and len(result["work"]) < 50:
+            # Populate fields only when explicitly labeled in the source.
+            labeled = re.match(r"^(title|job title|company|employer|dates|responsibilities)\s*:\s*(.+)$", line, re.I)
+            if labeled:
+                key = {"job title": "title", "employer": "company"}.get(labeled[1].lower(), labeled[1].lower())
+                if not result["work"] or (key == "title" and result["work"][-1].get("title")):
+                    result["work"].append({})
+                result["work"][-1][key] = labeled[2][:(3000 if key == "responsibilities" else 160)]
+            else:
+                result["work"].append({"responsibilities": line[:3000]})
+    return result

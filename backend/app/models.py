@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime, timezone
-from sqlalchemy import String, Text, Float, ForeignKey, UniqueConstraint, JSON, DateTime
+from sqlalchemy import String, Text, Float, ForeignKey, UniqueConstraint, JSON, DateTime, LargeBinary, Boolean, Index
 from sqlalchemy.orm import Mapped, mapped_column
 from .base import Base
 
@@ -21,6 +21,7 @@ class Entity:
 class Organization(Entity, Base):
     __tablename__ = "organizations"
     name: Mapped[str] = mapped_column(String(160))
+    settings: Mapped[dict] = mapped_column(JSON, default=dict)
 
 
 class Tenant(Entity):
@@ -41,6 +42,7 @@ class Job(Tenant, Base):
     description: Mapped[str] = mapped_column(Text)
     location: Mapped[str] = mapped_column(String(120), default="")
     status: Mapped[str] = mapped_column(String(20), default="open")
+    requirements: Mapped[dict] = mapped_column(JSON, default=dict)
 
 
 class Candidate(Tenant, Base):
@@ -53,6 +55,7 @@ class Candidate(Tenant, Base):
     summary: Mapped[str] = mapped_column(Text, default="")
     embedding: Mapped[list | None] = mapped_column(JSON, nullable=True)
     embedding_key: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    details: Mapped[dict] = mapped_column(JSON, default=dict)
 
 
 class Skill(Tenant, Base):
@@ -68,6 +71,9 @@ class Resume(Tenant, Base):
     filename: Mapped[str] = mapped_column(String(200))
     text: Mapped[str] = mapped_column(Text)
     confidence: Mapped[float] = mapped_column(Float)
+    content: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
+    sha256: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    __table_args__ = (Index("uq_resumes_org_sha256", "org_id", "sha256", unique=True),)
 
 
 class Match(Tenant, Base):
@@ -76,6 +82,9 @@ class Match(Tenant, Base):
     candidate_id: Mapped[str] = mapped_column(ForeignKey("candidates.id", ondelete="CASCADE"), index=True)
     score: Mapped[float] = mapped_column(Float)
     criteria: Mapped[dict] = mapped_column(JSON)
+    scoring_version: Mapped[str] = mapped_column(String(32), default="legacy-v1")
+    score_available: Mapped[bool] = mapped_column(Boolean, default=True)
+    override: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     __table_args__ = (UniqueConstraint("job_id", "candidate_id"),)
 
 
@@ -91,3 +100,36 @@ class Audit(Tenant, Base):
     actor_id: Mapped[str] = mapped_column(String(36))
     action: Mapped[str] = mapped_column(String(80))
     resource_id: Mapped[str] = mapped_column(String(36), default="")
+
+
+class Application(Tenant, Base):
+    __tablename__ = "applications"
+    job_id: Mapped[str] = mapped_column(ForeignKey("jobs.id", ondelete="CASCADE"), index=True)
+    candidate_id: Mapped[str] = mapped_column(ForeignKey("candidates.id", ondelete="CASCADE"), index=True)
+    stage: Mapped[str] = mapped_column(String(24), default="applied", index=True)
+    tags: Mapped[list] = mapped_column(JSON, default=list)
+    __table_args__ = (UniqueConstraint("job_id", "candidate_id"),)
+
+
+class Note(Tenant, Base):
+    __tablename__ = "recruiter_notes"
+    candidate_id: Mapped[str] = mapped_column(ForeignKey("candidates.id", ondelete="CASCADE"), index=True)
+    author_id: Mapped[str] = mapped_column(String(36))
+    body: Mapped[str] = mapped_column(Text)
+
+
+class Activity(Tenant, Base):
+    __tablename__ = "recruitment_activity"
+    candidate_id: Mapped[str] = mapped_column(ForeignKey("candidates.id", ondelete="CASCADE"), index=True)
+    job_id: Mapped[str | None] = mapped_column(ForeignKey("jobs.id", ondelete="CASCADE"), nullable=True, index=True)
+    actor_id: Mapped[str] = mapped_column(String(36))
+    kind: Mapped[str] = mapped_column(String(48))
+    detail: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class Comparison(Tenant, Base):
+    __tablename__ = "saved_comparisons"
+    job_id: Mapped[str] = mapped_column(ForeignKey("jobs.id", ondelete="CASCADE"), index=True)
+    author_id: Mapped[str] = mapped_column(String(36))
+    candidate_ids: Mapped[list] = mapped_column(JSON)
+    snapshot: Mapped[dict] = mapped_column(JSON)

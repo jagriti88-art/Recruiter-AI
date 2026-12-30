@@ -1,6 +1,7 @@
 services:
   db:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_DB: promptly
       POSTGRES_USER: promptly
@@ -14,12 +15,16 @@ services:
       retries: 20
   backend:
     build: .
+    restart: unless-stopped
     environment:
       APP_ENV: production
       DATABASE_URL: postgresql+psycopg://promptly:${POSTGRES_PASSWORD:?Run scripts/setup-env.ps1 first}@db:5432/promptly
       JWT_SECRET: ${JWT_SECRET:?Run scripts/setup-env.ps1 first}
       CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
       MATCH_ENGINE: ${MATCH_ENGINE:-sentence}
+      SCORING_WEIGHTS: ${SCORING_WEIGHTS:-}
+      PROMPTLY_EMBEDDING_MODEL: ${PROMPTLY_EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      PROMPTLY_EMBEDDING_REVISION: ${PROMPTLY_EMBEDDING_REVISION:-}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
@@ -33,6 +38,7 @@ services:
       timeout: 6s
       retries: 20
   frontend:
+    restart: unless-stopped
     build:
       context: .
       dockerfile: frontend/Dockerfile

@@ -1,14 +1,20 @@
 import { useCallback, useEffect, useState } from 'react'
-import { LayoutDashboard, BriefcaseBusiness, Users, ScanSearch, Bookmark, ChartNoAxesCombined, Settings, LogOut, Menu, X, Plus, Sparkles, ChevronRight, PanelLeftClose, FlaskConical } from 'lucide-react'
+import { LayoutDashboard, BriefcaseBusiness, Users, ScanSearch, Bookmark, ChartNoAxesCombined, Settings, LogOut, Menu, X, ChevronRight, FlaskConical, Columns3, FileUp, GitCompareArrows } from 'lucide-react'
 import { api, type User, type Job, type Candidate, type Pair, type Analytics } from './api'
 import { Brand, Avatar, Modal, ErrorBanner, Loading } from './components'
 import { Landing, AuthForm } from './landing'
-import { Overview, JobsPage, CandidatesPage, ProfilePage, MatchesPage, SavedPage, AnalyticsPage, SettingsPage } from './pages'
+import { MatchesPage, SettingsPage } from './pages'
+import { JobsWorkspace } from './jobs'
 import { CandidateForm, JobForm, candidateFields } from './forms'
+import { Directory, Pipeline, Screening, Comparison } from './workflow'
+import { LoadedProfile } from './profile'
+import { Reports, Shortlists } from './reports'
+import { WorkspacePreferences } from './preferences'
 
 const nav = [
- ['overview','Overview',LayoutDashboard],['jobs','Job descriptions',BriefcaseBusiness],
- ['candidates','Candidates',Users],['matches','Match insights',ScanSearch],
+ ['overview','Dashboard',LayoutDashboard],['jobs','Jobs',BriefcaseBusiness],
+ ['candidates','Candidates',Users],['screening','Resume screening',FileUp],['pipeline','Pipeline',Columns3],
+ ['comparison','Candidate comparison',GitCompareArrows],['matches','Match insights',ScanSearch],
  ['saved','Shortlists',Bookmark],['analytics','Analytics',ChartNoAxesCombined],['settings','Settings',Settings]
 ] as const
 type Dialog = {type:'auth'; mode:'login'|'register'} | {type:'job'; item?:Job} | {type:'candidate'; item?:Candidate; upload?:boolean} | {type:'demo'} | {type:'deleteJob'; item:Job} | {type:'deleteCandidate'; item:Candidate}
@@ -25,8 +31,8 @@ export function App() {
  useEffect(()=>{const change=()=>{P(route());M(false)};const expired=()=>{U(null);E('Your session expired. Please log in again.')};window.addEventListener('hashchange',change);window.addEventListener('promptly-expired',expired);return()=>{window.removeEventListener('hashchange',change);window.removeEventListener('promptly-expired',expired)}},[])
  useEffect(()=>{if(!sessionStorage.getItem('promptly_token')){I(false);return} api<User>('/account').then(U).catch(e=>{sessionStorage.removeItem('promptly_token');E(e.message)}).finally(()=>I(false))},[])
  const refresh=useCallback(async()=>{L(true);E('');try{
-   const [j,c,s,a]=await Promise.all([api<Job[]>('/jobs'),api<Candidate[]>('/candidates'),api<Pair[]>('/shortlists'),api<Analytics>('/analytics')])
-   J(j);C(c);S(s);A(a)
+   const [j,c,s,a]=await Promise.all([api<Job[]>('/jobs'),api<{items:Candidate[]}>('/candidate-page?limit=1'),api<Pair[]>('/shortlists'),api<Analytics>('/analytics')])
+   J(j);C(c.items);S(s);A(a)
  }catch(e){E((e as Error).message)}finally{L(false)}},[])
  useEffect(()=>{if(user)void refresh()},[user,refresh])
  useEffect(()=>{if(notice){const id=setTimeout(()=>N(''),3500);return()=>clearTimeout(id)}},[notice])
@@ -55,14 +61,17 @@ export function App() {
  const jobCreate=()=>D({type:'job'}), candidateCreate=(upload=false)=>D({type:'candidate',upload})
  const close=()=>{D(null);E('')}
  let content
- if(page==='overview')content=<Overview user={user!} analytics={analytics} jobs={jobs} candidates={candidates} navigate={navigate} createJob={jobCreate} seed={()=>D({type:'demo'})} canWrite={canWrite}/>
- else if(page==='jobs')content=<JobsPage jobs={jobs} create={jobCreate} edit={item=>D({type:'job',item})} remove={item=>D({type:'deleteJob',item})} match={id=>navigate('matches/'+id)} canWrite={canWrite}/>
- else if(page==='candidates')content=<CandidatesPage candidates={candidates} open={id=>navigate('profile/'+id)} create={()=>candidateCreate()} upload={()=>candidateCreate(true)} canWrite={canWrite} engine={engine}/>
- else if(page==='profile')content=<ProfilePage candidate={candidates.find(c=>c.id===profileId)} back={()=>navigate('candidates')} edit={item=>D({type:'candidate',item})} remove={item=>D({type:'deleteCandidate',item})} canWrite={canWrite}/>
+ if(page==='overview')content=<Reports dashboard user={user!} navigate={navigate} createJob={jobCreate} seed={()=>D({type:'demo'})} canWrite={canWrite} revision={analytics}/>
+ else if(page==='jobs')content=<JobsWorkspace jobs={jobs} create={jobCreate} edit={item=>D({type:'job',item})} remove={item=>D({type:'deleteJob',item})} match={id=>navigate('matches/'+id)} canWrite={canWrite}/>
+ else if(page==='candidates')content=<Directory jobs={jobs} open={id=>navigate('profile/'+id)} create={()=>candidateCreate()} upload={()=>navigate('screening')} canWrite={canWrite}/>
+ else if(page==='profile')content=<LoadedProfile id={profileId} revision={candidates} jobs={jobs} user={user!} canWrite={canWrite} refresh={refresh} back={()=>navigate('candidates')} edit={item=>D({type:'candidate',item})} remove={item=>D({type:'deleteCandidate',item})}/>
+ else if(page==='screening')content=canWrite?<Screening done={refresh}/>:<p>Recruiter access required.</p>
+ else if(page==='pipeline')content=<Pipeline jobs={jobs} canWrite={canWrite} open={id=>navigate('profile/'+id)}/>
+ else if(page==='comparison')content=<Comparison jobs={jobs} canWrite={canWrite}/>
  else if(page==='matches')content=<MatchesPage jobs={jobs} candidates={candidates} saved={saved} initialJob={profileId} toggle={toggle} open={id=>navigate('profile/'+id)} canWrite={canWrite} navigate={navigate}/>
- else if(page==='saved')content=<SavedPage jobs={jobs} candidates={candidates} saved={saved} toggle={toggle} open={id=>navigate('profile/'+id)} compare={id=>navigate('matches/'+id)} canWrite={canWrite}/>
- else if(page==='analytics')content=<AnalyticsPage analytics={analytics}/>
- else if(page==='settings')content=<SettingsPage user={user!} updated={U}/>
+ else if(page==='saved')content=<Shortlists jobs={jobs} open={id=>navigate('profile/'+id)} canWrite={canWrite}/>
+ else if(page==='analytics')content=<Reports user={user!} navigate={navigate} createJob={jobCreate} seed={()=>D({type:'demo'})} canWrite={canWrite} revision={analytics}/>
+ else if(page==='settings')content=<><SettingsPage user={user!} updated={U}/><WorkspacePreferences owner={user!.role==='owner'} organization={user!.organization} onDeleted={logout}/></>
  else content=<div>Page not found. <button className="btn ghost" onClick={()=>navigate('overview')}>Return to overview</button></div>
  return <>{initial?<Loading/>:!user?<><Landing auth={mode=>{E('');D({type:'auth',mode})}}/>{!dialog&&<div className="fixed bottom-4 left-4"><ErrorBanner message={error}/></div>}</>:
  <div className="min-h-screen md:flex">
@@ -70,7 +79,7 @@ export function App() {
   <aside className={'sidebar fixed inset-y-0 left-0 z-30 flex w-64 flex-col px-4 py-6 transition-transform md:sticky md:top-0 md:h-screen md:translate-x-0 '+(menu?'translate-x-0':'-translate-x-full')}>
    <div className="mb-10 flex items-center justify-between px-2"><Brand dark/><button className="md:hidden" onClick={()=>M(false)} aria-label="Close navigation"><X/></button></div>
    <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[.18em] text-slate-500">Workspace</p>
-   <nav className="space-y-1">{nav.map(([key,label,Icon])=><button key={key} className={'nav-item '+(active===key?'active':'')} onClick={()=>navigate(key)}><Icon size={19}/>{label}</button>)}</nav>
+   <nav className="min-h-0 space-y-1 overflow-y-auto">{nav.filter(([key])=>canWrite||key!=='screening').map(([key,label,Icon])=><button key={key} className={'nav-item '+(active===key?'active':'')} onClick={()=>navigate(key)}><Icon size={19}/>{label}</button>)}</nav>
    <div className="mt-auto border-t border-white/10 pt-4"><div className="flex items-center gap-3 px-2"><Avatar name={user.name}/><div className="min-w-0"><p className="truncate text-sm font-bold text-white">{user.name}</p><p className="truncate text-xs text-slate-400">{user.organization}</p></div></div>
    <button className="nav-item mt-3" onClick={logout}><LogOut size={17}/> Log out</button></div>
   </aside>

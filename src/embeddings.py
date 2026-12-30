@@ -7,7 +7,7 @@ from typing import Any
 
 MODEL_NAME = os.getenv("PROMPTLY_EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
 DEFAULT_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
-MODEL_REVISION = os.getenv("PROMPTLY_EMBEDDING_REVISION", DEFAULT_REVISION if MODEL_NAME == "sentence-transformers/all-MiniLM-L6-v2" else "")
+MODEL_REVISION = os.getenv("PROMPTLY_EMBEDDING_REVISION") or (DEFAULT_REVISION if MODEL_NAME == "sentence-transformers/all-MiniLM-L6-v2" else "")
 MODEL_ID = MODEL_NAME + "@" + (MODEL_REVISION or "default")
 
 
